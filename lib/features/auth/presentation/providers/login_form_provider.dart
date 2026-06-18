@@ -4,7 +4,6 @@ import 'package:formz/formz.dart';
 import 'package:teslo_shop/features/shared/shared.dart';
 import 'auth_provider.dart';
 
-//! 3 - stateNotifierProvider - consume afuera
 final loginFormProvider =
     StateNotifierProvider.autoDispose<LoginFormNotifier, LoginFormState>(
   (ref) {
@@ -15,7 +14,6 @@ final loginFormProvider =
   },
 );
 
-//! 1 - State de este StateNotifierProvider
 class LoginFormState {
   final bool isPosting;
   final bool isFormPosted;
@@ -60,7 +58,6 @@ class LoginFormState {
   }
 }
 
-//! 2 - Como implementamos un notifier
 class LoginFormNotifier extends StateNotifier<LoginFormState> {
   final Function(String, String) loginUserCallback;
 
@@ -89,7 +86,11 @@ class LoginFormNotifier extends StateNotifier<LoginFormState> {
 
     if (!state.isValid) return;
 
+    state = state.copyWith(isPosting: true);
+
     await loginUserCallback(state.email.value, state.password.value);
+
+    state = state.copyWith(isPosting: false);
   }
 
   void _toucheEveryField() {
