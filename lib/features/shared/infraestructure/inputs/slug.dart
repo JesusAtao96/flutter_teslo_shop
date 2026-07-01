@@ -9,14 +9,15 @@ class Slug extends FormzInput<String, SlugError> {
   const Slug.pure() : super.pure('');
 
   // Call super.dirty to represent a modified form input.
-  const Slug.dirty(String value) : super.dirty(value);
+  const Slug.dirty(super.value) : super.dirty();
 
   String? get errorMessage {
     if (isValid || isPure) return null;
 
     if (displayError == SlugError.empty) return 'El campo es requerido';
-    if (displayError == SlugError.format)
+    if (displayError == SlugError.format) {
       return 'El campo no tiene el formato esperado';
+    }
 
     return null;
   }

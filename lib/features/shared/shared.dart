@@ -1,3 +1,2 @@
-export 'infraestructure/inputs/inputs.dart';
-
+export 'infraestructure/infraestructure.dart';
 export 'widgets/widgets.dart';
